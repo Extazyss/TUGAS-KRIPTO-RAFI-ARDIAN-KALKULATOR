@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherCore - Advanced Encryption Node</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="cipher-shell">
+        <header class="shell-header">
+            <div class="status-dot"></div>
+            <h1>CRYPTO CALCULATOR<span></span></h1>
+        </header>
+        
+        <section class="io-section">
+            <div class="field-label">INPUT_DATA</div>
+            <textarea id="inputText" spellcheck="false" placeholder="Masukkan pesan rahasia..."></textarea>
+        </section>
+
+        <section class="config-grid">
+            <div class="config-item">
+                <div class="field-label">ALGORITMA</div>
+                <select id="cipherMethod">
+                    <option value="vigenere">Vigenere Protocol</option>
+                    <option value="affine">Affine Transformation</option>
+                    <option value="playfair">Playfair Matrix</option>
+                    <option value="hill">Hill Cipher 2x2</option>
+                    <option value="enigma">Enigma Engine</option>
+                </select>
+            </div>
+            
+            <div class="config-item">
+                <div class="field-label">ACCESS_KEY</div>
+                <input type="text" id="cipherKey" placeholder="Kunci Keamanan...">
+            </div>
+        </section>
+
+        <nav class="execution-zone">
+            <button onclick="executeCipher(true)" class="trigger-enc">RUN_ENCRYPT</button>
+            <button onclick="executeCipher(false)" class="trigger-dec">RUN_DECRYPT</button>
+        </nav>
+
+        <section class="output-console">
+            <div class="field-label">OUTPUT_STREAM</div>
+            <div id="outputText" class="console-box">System ready...</div>
+            <button onclick="toClipboard()" class="copy-alt">COPY_TO_BUFFER</button>
+        </section>
+    </main>
+
+    <script src="algorithm/vigenere.js"></script>
+    <script src="algorithm/affine.js"></script>
+    <script src="algorithm/playfair.js"></script>
+    <script src="algorithm/hill.js"></script>
+    <script src="algorithm/enigma.js"></script>
+    <script src="algorithm/main.js"></script>
+</body>
+</html>
